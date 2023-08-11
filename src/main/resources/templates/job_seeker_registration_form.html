@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Job Seeker Registration</title>
+</head>
+<body>
+
+	<h2>Register New Job Seeker</h2>
+	<hr>
+
+	<form th:action="@{/register-job-seeker}" method="post" th:object="${jobSeekers}">
+		<input type="text" th:field="*{username}" placeholder="Username" />
+		<br>
+		<input type="password" th:field="*{password}" placeholder="Password" />
+		<br>
+		<input type="text" th:field="*{name}" placeholder="Name" />
+		<br>
+		<input type="text" th:field="*{address}" placeholder="Address" />
+		<br>
+		<input type="number" th:field="*{contactNumber}" placeholder="Contact Number" />
+		<br>
+		<input type="file" th:field="*{resume}" placeholder="Resume" />
+		<br>
+		<br>
+		<input type="submit" value="Register Job Seeker" />
+	</form>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login Page</title>
+</head>
+<body>
+
+	<h2>Welcome to the Login Page</h2>
+	<hr>
+
+	<div th:if="${flag} eq true">
+		<p>Incorrect username or password</p>
+	</div>
+
+	<form action="login" method="post">
+		<input type="text" name="username" placeholder="Username" />
+		<input type="password" name="password" placeholder="Password" />
+		<input type="submit" value="Login" />
+	</form>
+
+</body>
+</html>
