@@ -36,7 +36,7 @@ public class CompaniesController {
 	public String registerNewCompany(Companies companies) {
 
 		if (companiesService.registerCompanies(companies)) {
-			return "redirect:/login";
+			return "redirect:/company-login";
 		} else {
 			return "company_registration_form";
 		}
@@ -51,13 +51,20 @@ public class CompaniesController {
 		
 		model.addAttribute("companies", companies);
 		
-		return "company-profile";
+		return "company_profile";
 	}
 	
-//	@GetMapping("/home")
-//	public String goToHomePage(HttpSession session) {	
-//		
-//		return "companies_home";
-//		
-//	}
+	@GetMapping("/company-login")
+	public String goToCompanyLoginPage() {
+		
+		return "company_login";
+		
+	}
+	
+	@GetMapping("/company-home")
+	public String goToHomePage(HttpSession session) {	
+		
+		return "company_home";
+		
+	}
 }

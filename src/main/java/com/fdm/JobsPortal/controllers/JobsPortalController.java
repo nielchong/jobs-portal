@@ -15,20 +15,13 @@ public class JobsPortalController {
 		return "index";
 		
 	}
-
-	@GetMapping("/login")
-	public String goToLoginPage() {
-		
-		return "login";
-		
-	}
 	
 	@GetMapping("/logout")
 	public String logUserOut(HttpSession session) {
 		
 		session.invalidate();
 		
-		return "redirect:/login";
+		return "redirect:/index";
 	}
-	
+		
 }

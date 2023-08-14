@@ -21,7 +21,7 @@ public class CompaniesPrincipal implements UserDetails {
 
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
-		return Collections.singleton(new SimpleGrantedAuthority("COMPANY"));
+		return Collections.singleton(new SimpleGrantedAuthority("ROLE_COMPANY"));
 	}
 
 	@Override

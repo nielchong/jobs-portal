@@ -1,8 +1,10 @@
 package com.fdm.JobsPortal.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
@@ -19,12 +21,25 @@ import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 public class SecurityConfig {
 
 	@Autowired
+	@Qualifier("userDetailsService")
 	private UserDetailsService userDetailsService;
+	
+	@Autowired
+	@Qualifier("companyDetailsService")
+	private UserDetailsService companyDetailsService;
 
 	@Bean
 	public AuthenticationProvider authProvider() {
 		DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
 		provider.setUserDetailsService(userDetailsService);
+		provider.setPasswordEncoder(passwordEncoder());
+		return provider;
+	}
+	
+	@Bean
+	public AuthenticationProvider companyAuthProvider() {
+		DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+		provider.setUserDetailsService(companyDetailsService);
 		provider.setPasswordEncoder(passwordEncoder());
 		return provider;
 	}
@@ -35,15 +50,46 @@ public class SecurityConfig {
 	}
 
 	@Bean
-	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-		return http.csrf(AbstractHttpConfigurer::disable)
-				.formLogin(form -> form.loginPage("/login").permitAll().defaultSuccessUrl("/home"))
+	public SecurityFilterChain userFilterChain(HttpSecurity http) throws Exception {
+		return http.csrf(AbstractHttpConfigurer::disable).authenticationProvider(authProvider())
+				.formLogin(form -> form.loginPage("/job-seeker-login").permitAll().defaultSuccessUrl("/job-seeker-home"))
 				.authorizeHttpRequests(
 						authorize -> authorize
-								.requestMatchers(new AntPathRequestMatcher("/"), new AntPathRequestMatcher("/login"),
-										new AntPathRequestMatcher("/register-job-seeker"),new AntPathRequestMatcher("/register-company"),
+								.requestMatchers(
+										new AntPathRequestMatcher("/job-seeker-home"))
+								.hasRole("USER")
+								.requestMatchers(
+										new AntPathRequestMatcher("/"),
+										new AntPathRequestMatcher("/job-seeker-login"),
+										new AntPathRequestMatcher("/register-job-seeker"),
+										new AntPathRequestMatcher("/company-login"),
+										new AntPathRequestMatcher("/register-company"),
 										new AntPathRequestMatcher("/h2/**"),
-										new AntPathRequestMatcher("/css/**"), new AntPathRequestMatcher("/js/**"),
+										new AntPathRequestMatcher("/css/**"),
+										new AntPathRequestMatcher("/js/**"),
+										new AntPathRequestMatcher("/images/**"))
+								.permitAll().anyRequest().authenticated())			
+						.logout(Customizer.withDefaults()).build();
+	}
+	
+	@Bean
+	public SecurityFilterChain companyFilterChain(HttpSecurity http) throws Exception {
+		return http.csrf(AbstractHttpConfigurer::disable).authenticationProvider(companyAuthProvider())
+				.formLogin(form -> form.loginPage("/company-login").permitAll().defaultSuccessUrl("/company-home"))
+				.authorizeHttpRequests(
+						authorize -> authorize
+								.requestMatchers(
+										new AntPathRequestMatcher("/company-home"))
+								.hasRole("COMPANY")
+								.requestMatchers(									
+										new AntPathRequestMatcher("/"),
+										new AntPathRequestMatcher("/job-seeker-login"),
+										new AntPathRequestMatcher("/register-job-seeker"),
+										new AntPathRequestMatcher("/company-login"),
+										new AntPathRequestMatcher("/register-company"),
+										new AntPathRequestMatcher("/h2/**"),
+										new AntPathRequestMatcher("/css/**"),
+										new AntPathRequestMatcher("/js/**"),
 										new AntPathRequestMatcher("/images/**"))
 								.permitAll().anyRequest().authenticated())
 				.logout(Customizer.withDefaults()).build();

@@ -36,13 +36,13 @@ public class JobSeekersController {
 	public String registerNewJobSeeker(JobSeekers jobSeekers) {
 
 		if (jobSeekersService.registerJobSeekers(jobSeekers)) {
-			return "redirect:/login";
+			return "redirect:/job-seeker/login";
 		} else {
 			return "job_seeker_registration_form";
 		}
 	}
 		
-	@GetMapping("/job-seeker-profile")
+	@GetMapping("/job-seeker/profile")
 	public String goToProfilePage(Model model,@AuthenticationPrincipal JobSeekersPrincipal principal) {
 		
 		String username = principal.getUsername();
@@ -53,8 +53,15 @@ public class JobSeekersController {
 		
 		return "job_seeker_profile";
 	}
+	
+	@GetMapping("/job-seeker-login")
+	public String goToJobSeekerLoginPage() {
 		
-	@GetMapping("/home")
+		return "job_seeker_login";
+		
+	}
+		
+	@GetMapping("/job-seeker-home")
 	public String goToHomePage(HttpSession session) {	
 		
 		return "job_seeker_home";
