@@ -10,7 +10,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 
 @Entity
 public class Listings {
@@ -26,28 +25,44 @@ public class Listings {
 	@ManyToOne
 	@JoinColumn(name = "FK_company_id")
 	private Companies companyID;
-	
-	@OneToOne
-	@JoinColumn(name = "FK_job_specifics_id")
-	private JobSpecifics jobSpecificsID;
-	
+		
 	@Column(name = "date_opened")
 	private String dateOpened;
 	@Column(name = "date_closed")
 	private String dateClosed;
+	@Column(name = "years_experience")
+	private String yearsExperience;
+	@Column(name = "career_field")
+	private String careerField;
+	@Column(name = "working_hours")
+	private String workingHours;
+	@Column(name = "requirements")
+	private String requirements;
+	@Column(name = "job_title")
+	private String jobTitle;
+	@Column(name = "salary")
+	private String salary;
 	
 	public Listings() {
 		super();
-	}
+	}	
 	
-	public Listings(Companies companyID, JobSpecifics jobSpecificsID, String dateOpened,
-			String dateClosed) {
+	public Listings(Companies companyID, String dateOpened, String dateClosed,
+			String yearsExperience, String careerField, String workingHours, String requirements, String jobTitle,
+			String salary) {
 		super();
 		this.companyID = companyID;
-		this.jobSpecificsID = jobSpecificsID;
 		this.dateOpened = dateOpened;
 		this.dateClosed = dateClosed;
+		this.yearsExperience = yearsExperience;
+		this.careerField = careerField;
+		this.workingHours = workingHours;
+		this.requirements = requirements;
+		this.jobTitle = jobTitle;
+		this.salary = salary;
 	}
+
+
 
 	public int getListingID() {
 		return listingID;
@@ -57,20 +72,20 @@ public class Listings {
 		this.listingID = listingID;
 	}
 
+	public List<Applications> getApplications() {
+		return applications;
+	}
+
+	public void setApplications(List<Applications> applications) {
+		this.applications = applications;
+	}
+
 	public Companies getCompanyID() {
 		return companyID;
 	}
 
 	public void setCompanyID(Companies companyID) {
 		this.companyID = companyID;
-	}
-
-	public JobSpecifics getJobSpecificsID() {
-		return jobSpecificsID;
-	}
-
-	public void setJobSpecificsID(JobSpecifics jobSpecificsID) {
-		this.jobSpecificsID = jobSpecificsID;
 	}
 
 	public String getDateOpened() {
@@ -89,12 +104,54 @@ public class Listings {
 		this.dateClosed = dateClosed;
 	}
 
-	public List<Applications> getApplications() {
-		return applications;
+	public String getYearsExperience() {
+		return yearsExperience;
 	}
 
-	public void setApplications(List<Applications> applications) {
-		this.applications = applications;
+	public void setYearsExperience(String yearsExperience) {
+		this.yearsExperience = yearsExperience;
 	}
+
+	public String getCareerField() {
+		return careerField;
+	}
+
+	public void setCareerField(String careerField) {
+		this.careerField = careerField;
+	}
+
+	public String getWorkingHours() {
+		return workingHours;
+	}
+
+	public void setWorkingHours(String workingHours) {
+		this.workingHours = workingHours;
+	}
+
+	public String getRequirements() {
+		return requirements;
+	}
+
+	public void setRequirements(String requirements) {
+		this.requirements = requirements;
+	}
+
+	public String getJobTitle() {
+		return jobTitle;
+	}
+
+	public void setJobTitle(String jobTitle) {
+		this.jobTitle = jobTitle;
+	}
+
+	public String getSalary() {
+		return salary;
+	}
+
+	public void setSalary(String salary) {
+		this.salary = salary;
+	}
+
+	
 	
 }

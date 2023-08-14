@@ -33,11 +33,13 @@ public class CompaniesController {
 	}
 	
 	@PostMapping("/register-company")
-	public String registerNewCompany(Companies companies) {
+	public String registerNewCompany(Companies companies,@RequestParam(required=false) boolean usernameTaken, Model model) {
 
 		if (companiesService.registerCompanies(companies)) {
 			return "redirect:/company-login";
 		} else {
+			usernameTaken = true;
+			model.addAttribute("usernameTaken", usernameTaken);			
 			return "company_registration_form";
 		}
 	}

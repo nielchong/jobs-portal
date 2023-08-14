@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Listings</title>
+</head>
+
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+    }
+    
+    th, td {
+        padding: 10px;
+        border: 1px solid #ddd;
+    }
+    
+    th {
+        background-color: #f2f2f2;
+    }
+    
+    td {
+        vertical-align: middle;
+    }
+</style>
+
+<body>
+
+	<h2>Listings</h2>
+	<hr>
+	
+<table>
+    <thead>
+        <tr>
+            <th>Listing ID</th>
+            <th>Date Opened</th>
+            <th>Date Closed</th>
+            <th>Career Field</th>
+            <th>Job Title</th>
+            <th>Working Hours</th>
+            <th>Years of Experience</th>
+            <th>Salary</th>
+            <th>Requirements</th>
+            <th>Apply Here</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="listing : ${listings}">
+            <td th:text="${listing.listingID}"></td>
+            <td th:text="${listing.dateOpened}"></td>
+            <td th:text="${listing.dateClosed}"></td>
+            <td th:text="${listing.careerField}"></td>
+            <td th:text="${listing.jobTitle}"></td>
+            <td th:text="${listing.workingHours}"></td>
+            <td th:text="${listing.yearsExperience}"></td>
+            <td th:text="${listing.salary}"></td>
+            <td th:text="${listing.requirements}"></td>
+            <td><button class="apply" listingID="${listing.listingID}">Apply</button></td>         
+        </tr>
+    </tbody>
+</table>
+
+<script>
+    const applyButtons = document.querySelectorAll('.apply-btn');
+    applyButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const listingId = this.getAttribute('listingID');
+            fetch(`/apply/${listingId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'applications/json'
+                },
+                body: JSON.stringify({ listingId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                } else {
+                    alert('Application submission failed.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

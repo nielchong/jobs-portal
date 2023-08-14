@@ -6,10 +6,15 @@
 </head>
 <body>
 
+	<h2>User Profile</h2>
+	<hr>
+
 	<div th:object="${jobSeekers}">
-	 <span th:text="*{username}"></span>
-	 <span th:text="*{address}"></span>
-	 <span th:text="*{contactNumber}"></span>
+	 <p>Username: <span th:text="*{username}"></span></p>
+	 <p>Name: <span th:text="*{name}"></span></p>
+	 <p>Address: <span th:text="*{address}"></span></p>
+	 <p>Contact Number: <span th:text="*{contactNumber}"></span></p>
+	 
 	</div>
 
 </body>

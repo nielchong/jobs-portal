@@ -1,5 +1,7 @@
 package com.fdm.JobsPortal.entities;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -27,14 +29,14 @@ public class Applications {
 	@Column(name = "application_status")
 	private String applicationStatus;
 	@Column(name = "date_sent")
-	private String dateSent;
+	private LocalDateTime dateSent;
 	
 	public Applications() {
 		super();
 	}
 
 	public Applications(JobSeekers jobSeekerID, Listings listingID, String applicationStatus,
-			String dateSent) {
+			LocalDateTime dateSent) {
 		super();
 		this.jobSeekerID = jobSeekerID;
 		this.listingID = listingID;
@@ -62,8 +64,8 @@ public class Applications {
 		return listingID;
 	}
 
-	public void setListingID(Listings listingID) {
-		this.listingID = listingID;
+	public void setListingID(Listings listings) {
+		this.listingID = listings;
 	}
 
 	public String getApplicationStatus() {
@@ -74,11 +76,11 @@ public class Applications {
 		this.applicationStatus = applicationStatus;
 	}
 
-	public String getDateSent() {
+	public LocalDateTime getDateSent() {
 		return dateSent;
 	}
 
-	public void setDateSent(String dateSent) {
+	public void setDateSent(LocalDateTime dateSent) {
 		this.dateSent = dateSent;
 	}	
 }

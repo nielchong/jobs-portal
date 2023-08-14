@@ -24,6 +24,10 @@
 		<br>
 		<br>
 		<input type="submit" value="Register New Company" />
+		
+		<div th:if="${usernameTaken}">
+            <p style="color: red;">Username has already been taken. Please select another username.</p>
+        </div>
 	</form>
 
 </body>

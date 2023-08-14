@@ -23,7 +23,7 @@ public class JobSeekersController {
 
 	@Autowired
 	private JobSeekersService jobSeekersService;
-
+		
 	@GetMapping("/register-job-seeker")
 	public String goToJobSeekersRegistrationPage(Model model) {
 
@@ -33,16 +33,18 @@ public class JobSeekersController {
 	}
 
 	@PostMapping("/register-job-seeker")
-	public String registerNewJobSeeker(JobSeekers jobSeekers) {
+	public String registerNewJobSeeker(JobSeekers jobSeekers,@RequestParam(required=false) boolean usernameTaken, Model model) {
 
 		if (jobSeekersService.registerJobSeekers(jobSeekers)) {
-			return "redirect:/job-seeker/login";
+			return "redirect:/job-seeker-login";
 		} else {
+			usernameTaken = true;
+			model.addAttribute("usernameTaken", usernameTaken);
 			return "job_seeker_registration_form";
 		}
 	}
 		
-	@GetMapping("/job-seeker/profile")
+	@GetMapping("/job-seeker-profile")
 	public String goToProfilePage(Model model,@AuthenticationPrincipal JobSeekersPrincipal principal) {
 		
 		String username = principal.getUsername();

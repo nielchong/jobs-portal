@@ -13,6 +13,11 @@
 		<input type="text" name="username" placeholder="Username" />
 		<input type="password" name="password" placeholder="Password" />
 		<input type="submit" value="Login" />
+		
+		<div th:if="${param.error}">
+            <p style="color: red;">Invalid username or password.</p>
+        </div>
+        
 	</form>
 
 </body>

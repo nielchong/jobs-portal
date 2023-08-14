@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Post Listings</title>
+</head>
+<body>
+
+	<h2>Post Listings</h2>
+	<hr>
+
+	<form th:action="@{/post-listings}" method="post" th:object="${listings}">
+		<input type="text" th:field="*{dateOpened}" placeholder="Date Opened" />
+		<br>
+		<input type="text" th:field="*{dateClosed}" placeholder="Date Closed" />
+		<br>
+		<input type="text" th:field="*{careerField}" placeholder="Career Field" />
+		<br>
+		<input type="text" th:field="*{jobTitle}" placeholder="Job Title" />
+		<br>
+		<input type="text" th:field="*{workingHours}" placeholder="Working Hours" />
+		<br>
+		<input type="text" th:field="*{yearsExperience}" placeholder="Years of Experience Required" />
+		<br>
+		<input type="text" th:field="*{salary}" placeholder="Salary" />
+		<br>
+		<input type="text" th:field="*{requirements}" placeholder="Requirements" />
+		<br>
+		<input type="submit" value="Post New Listing"/>
+	</form>
+
+</body>
+</html>
