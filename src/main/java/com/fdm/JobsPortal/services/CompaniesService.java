@@ -18,7 +18,7 @@ public class CompaniesService {
 	@Autowired
 	private BCryptPasswordEncoder encoder;
 	
-	public boolean registerCompanies(Companies companies) {
+		public boolean registerCompanies(Companies companies) {
 
 		Optional<Companies> companiesOptional = companiesRepo.findByUsername(companies.getUsername());
 
@@ -65,4 +65,5 @@ public class CompaniesService {
 		companiesRepo.save(companies);
 		
 	}
+		
 }

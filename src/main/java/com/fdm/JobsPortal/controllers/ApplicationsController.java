@@ -72,7 +72,7 @@ public class ApplicationsController {
 @RestController
 public class RestApplicationsController {
 
-	@PostMapping("/apply/{listingID}")
+	@PostMapping("/job-seeker-apply-{listingID}")
 	public ResponseEntity<String> apply(@PathVariable Long listingID, @ModelAttribute Applications applications,@AuthenticationPrincipal JobSeekersPrincipal principal) {
         
         Listings listings = listingsService.findListingsByID(listingID);

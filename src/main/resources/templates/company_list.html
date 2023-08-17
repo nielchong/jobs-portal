@@ -18,18 +18,41 @@
     }
     
     th {
-        background-color: #f2f2f2;
+        background-color: lightblue;
     }
     
     td {
         vertical-align: middle;
     }
+    
+    body {
+    font-family: Calibri, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f7f7f7;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #555;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.back-button:hover {
+    background-color: #333;
+}
+
 </style>
 
 <body>
 
 	<h2>Company List</h2>
-	<hr>
+	
 	
 <table>
     <thead>
@@ -37,20 +60,18 @@
             <th>Company Name</th>
             <th>Address</th>
             <th>Contact Number</th>
-            <th>Profile</th>
         </tr>
     </thead>
     <tbody>
         <tr th:each="company : ${companies}">
             <td th:text="${company.name}"></td>
             <td th:text="${company.address}"></td>
-            <td th:text="${company.contactNumber}"></td>
-            <td th:text="${company.profile}"></td>        
+            <td th:text="${company.contactNumber}"></td>      
         </tr>
     </tbody>
 </table>
 <br>
-<a th:href="@{/job-seeker-home}">Back to Home</a>
+<a th:href="@{/job-seeker-home}" class="back-button">Back to Home</a>
 		
 
 </body>

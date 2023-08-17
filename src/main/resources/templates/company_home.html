@@ -3,25 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <title>Company Home</title>
+
+<style>
+
+body, h1, h2, h3, p, ul, ol {
+    margin: 5px;
+    padding: 5px;
+}
+
+body {
+    font-family: Calibri, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f7f7f7;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    font-size:20px;
+    justify-content: center; 
+    align-items: center; 
+    background-color: #555;
+    padding: 10px 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 50px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ff9900;
+}
+
+main {
+    padding: 20px 0;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+}
+
+</style>
+
 </head>
 <body>
 
 	<h2>Company Home</h2>
-	<hr>
+	
 
+	<nav>
 	<a th:href="@{/company-profile}">View Profile</a>
+	<br>
+	<a th:href="@{/company-all-listings}">View All Listings</a>
 	<br>
 	<a th:href="@{/company-listings}">View Company Listings</a>
 	<br>
 	<a th:href="@{/company-applications}">View Received Applications</a>
 	<br>
-	<a th:href="@{/listings}">View All Listings</a>
+	<a th:href="@{/company-post-listings}">Post New Listings</a>
 	<br>
-	<a th:href="@{/post-listings}">Post New Listings</a>
-	<br>
-	<a th:href="@{/job-seeker-list}">View Job Seekers List</a>
+	<a th:href="@{/company-view-job-seeker-list}">View Job Seekers List</a>
 	<br>
 	<a th:href="@{/logout}">Log Out</a>
+	</nav>
 
 </body>
 </html>

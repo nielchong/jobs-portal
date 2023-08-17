@@ -3,22 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <title>Company Profile</title>
+
+<style>
+	
+	body {
+    font-family: Calibri, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f7f7f7;
+}
+
+    .back-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #555;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.back-button:hover {
+    background-color: #333;
+}
+
+.user-details {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-top: 20px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.user-details p {
+    margin-bottom: 10px;
+}
+
+.user-details strong {
+    display: inline-block;
+    width: 120px;
+    font-weight: bold;
+}
+
+.user-details span {
+    font-weight: 300;
+}
+
+</style>
+
 </head>
 <body>
+	
+	<h2>Company Profile</h2>
 
-	<div th:object="${companies}">
-	 <p>Username: <span th:text="*{username}"></span></p>
-	 <p>Name: <span th:text="*{name}"></span></p>
-	 <p>Address: <span th:text="*{address}"></span></p>
-	 <p>Contact Number: <span th:text="*{contactNumber}"></span></p>
-	 <p>Profile: <span th:file="*{profile}"></span></p>
+	<div th:object="${companies}" class="user-details">
+	 <p><strong>Username:</strong> <span th:text="*{username}"></span></p>
+	 <p><strong>Name:</strong> <span th:text="*{name}"></span></p>
+	 <p><strong>Address:</strong> <span th:text="*{address}"></span></p>
+	 <p><strong>Contact Number:</strong> <span th:text="*{contactNumber}"></span></p>
 	</div>
 
 <br>
-<a th:href="@{/company-update}">Update Profile</a>
+<a th:href="@{/company-update}" class="back-button">Update Profile</a>
 <br>
 <br>
-<a th:href="@{/company-home}">Back to Home</a>
+<a th:href="@{/company-home}" class="back-button">Back to Home</a>
 
 </body>
 </html>

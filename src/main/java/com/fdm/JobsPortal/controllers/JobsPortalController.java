@@ -17,11 +17,11 @@ public class JobsPortalController {
 	}
 	
 	@GetMapping("/logout")
-	public String logUserOut(HttpSession session) {
-		
+	public String logout(HttpSession session) {
+
 		session.invalidate();
+		return "redirect:/";
 		
-		return "redirect:/index";
 	}
 		
 }

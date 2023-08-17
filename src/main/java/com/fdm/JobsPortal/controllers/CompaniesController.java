@@ -1,5 +1,6 @@
 package com.fdm.JobsPortal.controllers;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,10 +10,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.thymeleaf.util.StringUtils;
 
 import com.fdm.JobsPortal.entities.Companies;
-import com.fdm.JobsPortal.entities.Listings;
 import com.fdm.JobsPortal.security.CompaniesPrincipal;
 import com.fdm.JobsPortal.services.CompaniesService;
 
@@ -23,7 +23,17 @@ public class CompaniesController {
 
 	@Autowired
 	private CompaniesService companiesService;
-
+	
+	private boolean onlyNumbers(String s) {
+	    String numbers = "[0-9 ]+";
+	    return s.matches(numbers);
+	}
+	
+	private boolean onlyNumbersAndLetters(String s) {
+	    String numbersAndLetters = "[a-zA-Z0-9 ,]+";
+	    return s.matches(numbersAndLetters);
+	}
+	
 	@GetMapping("/register-company")
 	public String goToCompanyRegistrationPage(Model model) {
 
@@ -33,15 +43,59 @@ public class CompaniesController {
 	}
 	
 	@PostMapping("/register-company")
-	public String registerNewCompany(Companies companies,@RequestParam(required=false) boolean usernameTaken, Model model) {
+	public String registerNewCompany(Companies companies, Model model) {
 
-		if (companiesService.registerCompanies(companies)) {
-			return "redirect:/company-login";
-		} else {
-			usernameTaken = true;
-			model.addAttribute("usernameTaken", usernameTaken);			
-			return "company_registration_form";
-		}
+		List<String> errorMessages = new ArrayList<>();
+		
+	    if (StringUtils.isEmpty(companies.getUsername()))
+	    {
+	        errorMessages.add("Username field cannot be empty.");
+	    }
+	    
+	    if (StringUtils.isEmpty(companies.getPassword()))
+	    {
+	        errorMessages.add("Password field cannot be empty.");
+	    }
+	    
+	    if (StringUtils.isEmpty(companies.getName()))
+	    {
+	        errorMessages.add("Company name field cannot be empty.");
+	    }
+	    
+	    if ((companies.getContactNumber().length() > 15 || companies.getContactNumber().length() < 7) && !companies.getContactNumber().isEmpty())
+	    {
+	    	errorMessages.add("Contact number cannot exceed 15 digits or be less than 7 digits.");     
+	    }
+	    
+	    if (!onlyNumbers(companies.getContactNumber()) && !companies.getContactNumber().isEmpty())
+	    {
+	    	errorMessages.add("Contact number can contain only numbers. Please use only numbers.");
+	    }
+	    
+	    if (!onlyNumbersAndLetters(companies.getAddress()) && !companies.getAddress().isEmpty())
+	    {
+	    	errorMessages.add("Address can contain only numbers, letters and commas. Please use only numbers, letters and commas.");     
+	    }
+		  
+	    if (!errorMessages.isEmpty())
+	    {
+	        model.addAttribute("errorMessages", errorMessages);
+	        return "company_registration_form";
+	    }
+	    
+	    if (companiesService.registerCompanies(companies))
+	    {
+	    	return "redirect:/company-login";
+	    }
+	    
+	    else
+	    {
+	    	String errorMessage = "Username has been taken. Please select another username.";
+	    	model.addAttribute("errorMessage",errorMessage);
+	    	return "company_registration_form";
+	    }
+	    
+		
 	}
 		
 	@GetMapping("/company-profile")
@@ -70,8 +124,31 @@ public class CompaniesController {
 	}
 	
 	@PostMapping("/company-update")
-	public String updateCompany(@ModelAttribute Companies updatedCompanies, @AuthenticationPrincipal CompaniesPrincipal principal) {
+	public String updateCompany(Model model, @ModelAttribute Companies updatedCompanies, @AuthenticationPrincipal CompaniesPrincipal principal) {
 
+		List<String> errorMessages = new ArrayList<>();
+		
+		if ((updatedCompanies.getContactNumber().length() > 15 || updatedCompanies.getContactNumber().length() < 7) && !updatedCompanies.getContactNumber().isEmpty())
+	    {
+	    	errorMessages.add("Contact number cannot exceed 15 digits or be less than 7 digits.");     
+	    }
+	    
+	    if (!onlyNumbers(updatedCompanies.getContactNumber()) && !updatedCompanies.getContactNumber().isEmpty())
+	    {
+	    	errorMessages.add("Contact number can contain only numbers. Please use only numbers.");
+	    }
+	    
+	    if (!onlyNumbersAndLetters(updatedCompanies.getAddress())&& !updatedCompanies.getAddress().isEmpty())
+	    {
+	    	errorMessages.add("Address can contain only numbers, letters and commas. Please use only numbers, letters and commas.");     
+	    }
+	    
+	    if (!errorMessages.isEmpty())
+	    {
+	        model.addAttribute("errorMessages", errorMessages);
+	        return "company_update";
+	    }
+		
 		String username = principal.getUsername();
 		
 		Companies companies = companiesService.getExistingUserInfo(username);
@@ -89,7 +166,7 @@ public class CompaniesController {
 		
 	}
 	
-	@GetMapping("/company-list")
+	@GetMapping("/job-seeker-view-company-list")
 	public String goToCompanyListPage(Model model) {
 		
 		List<Companies> companies = companiesService.getAllCompanies();
@@ -99,8 +176,7 @@ public class CompaniesController {
 		return "company_list";
 		
 	}
-	
-	
+		
 	@GetMapping("/company-home")
 	public String goToHomePage(HttpSession session) {	
 		

@@ -6,6 +6,13 @@
 </head>
 
 <style>
+	
+	body {
+    font-family: Calibri, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f7f7f7;
+}
     table {
         width: 100%;
         border-collapse: collapse;
@@ -18,18 +25,34 @@
     }
     
     th {
-        background-color: #f2f2f2;
+        background-color: lightblue;
     }
     
     td {
         vertical-align: middle;
     }
+    
+    .back-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #555;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.back-button:hover {
+    background-color: #333;
+}
+
 </style>
 
 <body>
 
 	<h2>Company Listings</h2>
-	<hr>
+	
 	
 <table>
     <thead>
@@ -42,7 +65,6 @@
             <th>Working Hours</th>
             <th>Years of Experience</th>
             <th>Salary</th>
-            <th>Requirements</th>
             <th>Delete Listing</th>
         </tr>
     </thead>
@@ -55,17 +77,16 @@
             <td th:text="${listing.jobTitle}"></td>
             <td th:text="${listing.workingHours}"></td>
             <td th:text="${listing.yearsExperience}"></td>
-            <td th:text="${listing.salary}"></td>
-            <td th:file="${listing.requirements}"></td> 
+            <td th:text="${listing.salary}"></td> 
             <td><button class="delete" th:attr="listingID=${listing.listingID}">Delete</button></td> 
         </tr>
     </tbody>
 </table>
 <br>
-<a th:href="@{/company-listings-update}">Update Listings</a>
+<a th:href="@{/company-listings-update}" class="back-button">Update Listings</a>
 <br>
 <br>
-<a th:href="@{/company-home}">Back to Home</a>
+<a th:href="@{/company-home}" class="back-button">Back to Home</a>
 
 <script>
     const deleteButtons = document.querySelectorAll(".delete");

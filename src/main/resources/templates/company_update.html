@@ -3,30 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <title>Company Update</title>
+
+<style>
+
+body, h1, h2, h3, p, ul, ol {
+    margin: 5px;
+    padding: 5px;
+}
+
+body {
+    font-family: Calibri, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f7f7f7;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+}
+
+main {
+    padding: 20px 0;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #555;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.back-button:hover {
+    background-color: #333;
+}
+
+form input,
+form select,
+form textarea {
+    margin-left: 10px;
+}
+
+</style>
+
 </head>
 <body>
 
 	<h2>Update Company Details</h2>
-	<hr>
+	
 
 	<form th:action="@{/company-update}" method="post" th:object="${companies}">
-
+		
+		<p>Please provide updated details:</p>
 		<input type="password" th:field="*{password}" placeholder="New Password" />
 		<br>
 		<input type="text" th:field="*{name}" placeholder="New Name" />
 		<br>
 		<input type="text" th:field="*{address}" placeholder="New Address" />
 		<br>
-		<input type="number" th:field="*{contactNumber}" placeholder="New Contact Number" />
-		<br>
-		<p>Upload new profile here: <input type="file" th:field="*{profile}" placeholder="New Profile" /></p>
+		<input type="text" th:field="*{contactNumber}" placeholder="New Contact Number" />
 		<br>
 		<br>
 		<input type="submit" value="Update Company" />
 		
+		<div th:if="${errorMessages}" class="error-messages" style="color: red;">
+       		 <ul>
+       		 <li th:each="message : ${errorMessages}" th:text="${message}"></li>
+      	 	</ul>
+    	</div>
 	</form>
 <br>
 <br>
-<a th:href="@{/company-profile}">Back to Profile</a>
+<a th:href="@{/company-profile}" class="back-button">Back to Profile</a>
 </body>
 </html>

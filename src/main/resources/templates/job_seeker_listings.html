@@ -6,6 +6,13 @@
 </head>
 
 <style>
+	
+	body {
+    font-family: Calibri, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f7f7f7;
+}
     table {
         width: 100%;
         border-collapse: collapse;
@@ -18,18 +25,34 @@
     }
     
     th {
-        background-color: #f2f2f2;
+        background-color: lightblue;
     }
     
     td {
         vertical-align: middle;
     }
+    
+    .back-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #555;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.back-button:hover {
+    background-color: #333;
+}
+
 </style>
 
 <body>
 
 	<h2>Listings</h2>
-	<hr>
+	
 	
 <table>
     <thead>
@@ -37,12 +60,12 @@
             <th>Listing ID</th>
             <th>Date Opened</th>
             <th>Date Closed</th>
+            <th>Company Name</th>
             <th>Career Field</th>
             <th>Job Title</th>
             <th>Working Hours</th>
             <th>Years of Experience</th>
             <th>Salary</th>
-            <th>Requirements</th>
             <th>Apply Here</th>
         </tr>
     </thead>
@@ -51,25 +74,25 @@
             <td th:text="${listing.listingID}"></td>
             <td th:text="${listing.dateOpened}"></td>
             <td th:text="${listing.dateClosed}"></td>
+            <td th:text="${listing.companyID.name}"></td>
             <td th:text="${listing.careerField}"></td>
             <td th:text="${listing.jobTitle}"></td>
             <td th:text="${listing.workingHours}"></td>
             <td th:text="${listing.yearsExperience}"></td>
             <td th:text="${listing.salary}"></td>
-            <td th:text="${listing.requirements}"></td>
             <td><button class="apply" th:attr="listingID=${listing.listingID}">Apply</button></td>         
         </tr>
     </tbody>
 </table>
 <br>
-<a th:href="@{/job-seeker-home}">Back to Home</a>
+<a th:href="@{/job-seeker-home}" class="back-button">Back to Home</a>
 
 <script>
     const applyButtons = document.querySelectorAll(".apply");
     applyButtons.forEach(button => {
         button.addEventListener('click', function() {
             const listingID = this.getAttribute("listingID");
-            fetch(`/apply/${listingID}`, {
+            fetch(`/job-seeker-apply-${listingID}`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
