@@ -31,6 +31,29 @@ public class JobSeekersService {
 		}
 	}
 	
+	public void updateJobSeekers(JobSeekers jobSeekers, JobSeekers updatedJobSeekers) {
+
+		
+			if (updatedJobSeekers.getAddress() != "")
+				jobSeekers.setAddress(updatedJobSeekers.getAddress());
+			if (updatedJobSeekers.getPassword() != "") 
+			{
+				jobSeekers.setPassword(updatedJobSeekers.getPassword());
+				jobSeekers.setPassword(encoder.encode(jobSeekers.getPassword()));
+			}
+			if (updatedJobSeekers.getFirstName() != "")
+				jobSeekers.setFirstName(updatedJobSeekers.getFirstName());
+			if (updatedJobSeekers.getLastName() != "")
+				jobSeekers.setLastName(updatedJobSeekers.getLastName());
+			if (updatedJobSeekers.getContactNumber() != "")
+				jobSeekers.setContactNumber(updatedJobSeekers.getContactNumber());
+			if (updatedJobSeekers.getResume() != "")
+				jobSeekers.setResume(updatedJobSeekers.getResume());
+			
+			jobSeekersRepo.save(jobSeekers);
+					
+	}
+	
 	public JobSeekers findUserById(long userId) {
 		
 		Optional<JobSeekers> jobSeekersOptional = jobSeekersRepo.findById(userId);
@@ -42,7 +65,8 @@ public class JobSeekersService {
 		return jobSeekersRepo.findByUsername(username).get();
 	}
 
-	public List<JobSeekers> getAllUsers() {
+	public List<JobSeekers> getAllJobSeekers() {
 		return jobSeekersRepo.findAll();
 	}
+
 }

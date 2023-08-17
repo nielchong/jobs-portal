@@ -7,12 +7,12 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.fdm.JobsPortal.entities.Companies;
+import com.fdm.JobsPortal.entities.Listings;
 import com.fdm.JobsPortal.security.CompaniesPrincipal;
 import com.fdm.JobsPortal.services.CompaniesService;
 
@@ -56,12 +56,50 @@ public class CompaniesController {
 		return "company_profile";
 	}
 	
+	@GetMapping("/company-update")
+	public String goToUpdateCompanyPage(Model model,@AuthenticationPrincipal CompaniesPrincipal principal) {
+		
+		String username = principal.getUsername();
+		
+		Companies companies = companiesService.getExistingUserInfo(username);
+		
+		model.addAttribute("companies", companies);
+		
+		return "company_update";
+		
+	}
+	
+	@PostMapping("/company-update")
+	public String updateCompany(@ModelAttribute Companies updatedCompanies, @AuthenticationPrincipal CompaniesPrincipal principal) {
+
+		String username = principal.getUsername();
+		
+		Companies companies = companiesService.getExistingUserInfo(username);
+		
+		companiesService.updateCompanies(companies,updatedCompanies);
+		
+		return "redirect:/company-profile";
+		
+	}
+	
 	@GetMapping("/company-login")
 	public String goToCompanyLoginPage() {
 		
 		return "company_login";
 		
 	}
+	
+	@GetMapping("/company-list")
+	public String goToCompanyListPage(Model model) {
+		
+		List<Companies> companies = companiesService.getAllCompanies();
+		
+		model.addAttribute("companies",companies);
+		
+		return "company_list";
+		
+	}
+	
 	
 	@GetMapping("/company-home")
 	public String goToHomePage(HttpSession session) {	

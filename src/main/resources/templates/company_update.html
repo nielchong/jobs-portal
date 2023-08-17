@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Company Update</title>
+</head>
+<body>
+
+	<h2>Update Company Details</h2>
+	<hr>
+
+	<form th:action="@{/company-update}" method="post" th:object="${companies}">
+
+		<input type="password" th:field="*{password}" placeholder="New Password" />
+		<br>
+		<input type="text" th:field="*{name}" placeholder="New Name" />
+		<br>
+		<input type="text" th:field="*{address}" placeholder="New Address" />
+		<br>
+		<input type="number" th:field="*{contactNumber}" placeholder="New Contact Number" />
+		<br>
+		<p>Upload new profile here: <input type="file" th:field="*{profile}" placeholder="New Profile" /></p>
+		<br>
+		<br>
+		<input type="submit" value="Update Company" />
+		
+	</form>
+<br>
+<br>
+<a th:href="@{/company-profile}">Back to Profile</a>
+</body>
+</html>

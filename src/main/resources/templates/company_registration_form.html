@@ -10,6 +10,7 @@
 	<hr>
 
 	<form th:action="@{/register-company}" method="post" th:object="${companies}">
+		<p>Please provide your details:</p>
 		<input type="text" th:field="*{username}" placeholder="Username" />
 		<br>
 		<input type="password" th:field="*{password}" placeholder="Password" />
@@ -20,8 +21,7 @@
 		<br>
 		<input type="number" th:field="*{contactNumber}" placeholder="Contact Number" />
 		<br>
-		<input type="text" th:field="*{profile}" placeholder="Profile" />
-		<br>
+		<p>Upload Company Profile: <input type="file" th:field="*{profile}" placeholder="Profile" /></p>
 		<br>
 		<input type="submit" value="Register New Company" />
 		
@@ -29,6 +29,8 @@
             <p style="color: red;">Username has already been taken. Please select another username.</p>
         </div>
 	</form>
-
+<br>
+<br>
+<a th:href="@{/}">Back to Index</a>
 </body>
 </html>

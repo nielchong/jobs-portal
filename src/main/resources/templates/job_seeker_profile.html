@@ -11,11 +11,19 @@
 
 	<div th:object="${jobSeekers}">
 	 <p>Username: <span th:text="*{username}"></span></p>
-	 <p>Name: <span th:text="*{name}"></span></p>
+	 <p>First Name: <span th:text="*{firstName}"></span></p>
+	 <p>Last Name: <span th:text="*{lastName}"></span></p>
 	 <p>Address: <span th:text="*{address}"></span></p>
 	 <p>Contact Number: <span th:text="*{contactNumber}"></span></p>
+	 <p>Resume: <span th:file="*{resume}"></span></p>
 	 
 	</div>
+
+<br>
+<a th:href="@{/job-seeker-update}">Update Profile</a>
+<br>
+<br>
+<a th:href="@{/job-seeker-home}">Back to Home</a>
 
 </body>
 </html>

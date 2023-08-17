@@ -10,18 +10,21 @@
 	<hr>
 
 	<form th:action="@{/register-job-seeker}" method="post" th:object="${jobSeekers}">
+		
+		<p>Please provide your details:</p>
 		<input type="text" th:field="*{username}" placeholder="Username" />
 		<br>
 		<input type="password" th:field="*{password}" placeholder="Password" />
 		<br>
-		<input type="text" th:field="*{name}" placeholder="Name" />
+		<input type="text" th:field="*{firstName}" placeholder="First Name" />
+		<br>
+		<input type="text" th:field="*{lastName}" placeholder="Last Name" />
 		<br>
 		<input type="text" th:field="*{address}" placeholder="Address" />
 		<br>
 		<input type="number" th:field="*{contactNumber}" placeholder="Contact Number" />
 		<br>
-		<input type="file" th:field="*{resume}" placeholder="Resume" />
-		<br>
+		<p>Upload Job Seeker Profile: <input type="file" th:field="*{resume}" placeholder="Resume" /></p>
 		<br>
 		<input type="submit" value="Register Job Seeker" />
 		
@@ -29,6 +32,10 @@
             <p style="color: red;">Username has already been taken. Please select another username.</p>
         </div>
 	</form>
+	
+<br>
+<br>
+<a th:href="@{/}">Back to Index</a>
 
 </body>
 </html>

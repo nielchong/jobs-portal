@@ -2,16 +2,23 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
-<title>User Profile</title>
+<title>Company Profile</title>
 </head>
 <body>
 
 	<div th:object="${companies}">
-	 <span th:text="*{username}"></span>
-	 <span th:text="*{address}"></span>
-	 <span th:text="*{contactNumber}"></span>
-	 <span th:text="*{profile}"></span>
+	 <p>Username: <span th:text="*{username}"></span></p>
+	 <p>Name: <span th:text="*{name}"></span></p>
+	 <p>Address: <span th:text="*{address}"></span></p>
+	 <p>Contact Number: <span th:text="*{contactNumber}"></span></p>
+	 <p>Profile: <span th:file="*{profile}"></span></p>
 	</div>
+
+<br>
+<a th:href="@{/company-update}">Update Profile</a>
+<br>
+<br>
+<a th:href="@{/company-home}">Back to Home</a>
 
 </body>
 </html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Company Update</title>
+</head>
+<body>
+
+	<h2>Update Listing Details</h2>
+	<hr>
+
+	<form th:action="@{/company-listings-update}" method="post" th:object="${listings}">
+		
+		<p>Provide Listing ID</p>
+		<input type="number" th:field="*{listingID}" placeholder="ListingID" />
+		<br>
+		<br>
+		<input type="text" th:field="*{dateClosed}" placeholder="New Date Closed" />
+		<br>
+		<input type="text" th:field="*{careerField}" placeholder="New Career Field" />
+		<br>
+		<input type="text" th:field="*{jobTitle}" placeholder="New Job Title" />
+		<br>
+		<input type="text" th:field="*{workingHours}" placeholder="New Working Hours" />
+		<br>
+		<input type="text" th:field="*{yearsExperience}" placeholder="New Years of Experience" />
+		<br>
+		<input type="text" th:field="*{salary}" placeholder="New Salary" />
+		<br>
+		<p>Upload new requirements: <input type="file" th:field="*{requirements}" placeholder="New Requirements" /></p>
+		<br>
+		<br>
+		<input type="submit" value="Update Listing" />
+		
+		<div th:if="${listingNotExists}">
+            <p style="color: red;">The listing does not exist. Please enter a valid listing ID.</p>
+        </div>
+	</form>
+<br>
+<br>
+<a th:href="@{/company-listings}">Back to Listings</a>
+</body>
+</html>

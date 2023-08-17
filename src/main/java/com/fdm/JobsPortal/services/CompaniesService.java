@@ -45,4 +45,24 @@ public class CompaniesService {
 	public List<Companies> getAllCompanies() {
 		return companiesRepo.findAll();
 	}
+
+	public void updateCompanies(Companies companies, Companies updatedCompanies) {
+
+		if (updatedCompanies.getAddress() != "")
+			companies.setAddress(updatedCompanies.getAddress());
+		if (updatedCompanies.getPassword() != "") 
+		{
+			companies.setPassword(updatedCompanies.getPassword());
+			companies.setPassword(encoder.encode(updatedCompanies.getPassword()));
+		}
+		if (updatedCompanies.getName() != "")
+			companies.setName(updatedCompanies.getName());
+		if (updatedCompanies.getContactNumber() != "")
+			companies.setContactNumber(updatedCompanies.getContactNumber());
+		if (updatedCompanies.getProfile() != "")
+			companies.setProfile(updatedCompanies.getProfile());
+		
+		companiesRepo.save(companies);
+		
+	}
 }

@@ -16,7 +16,8 @@ public class JobSeekers {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "job_seeker_id")
 	private int jobSeekerID;
-	private String name;
+	private String firstName;
+	private String lastName;
 	private String address;
 	@Column(name = "contact_number")
 	private String contactNumber;
@@ -27,82 +28,132 @@ public class JobSeekers {
 	@OneToMany(mappedBy = "jobSeekerID")
 	private List<Applications> applications;
 	
-	public JobSeekers(String name, String address, String contactNumber, String resume, String username,
-			String password) {
+	
+
+	public JobSeekers(String firstName, String lastName, String address, String contactNumber, String resume,
+			String username, String password, List<Applications> applications) {
 		super();
-		this.name = name;
+		this.firstName = firstName;
+		this.lastName = lastName;
 		this.address = address;
 		this.contactNumber = contactNumber;
 		this.resume = resume;
 		this.username = username;
 		this.password = password;
+		this.applications = applications;
 	}
+
 
 	public JobSeekers() {
 		super();
 	}
 
+
 	public int getJobSeekerID() {
 		return jobSeekerID;
 	}
+
+
 
 	public void setJobSeekerID(int jobSeekerID) {
 		this.jobSeekerID = jobSeekerID;
 	}
 
-	public String getName() {
-		return name;
+
+
+	public String getFirstName() {
+		return firstName;
 	}
 
-	public void setName(String name) {
-		this.name = name;
+
+
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
 	}
+
+
+
+	public String getLastName() {
+		return lastName;
+	}
+
+
+
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+
+
 
 	public String getAddress() {
 		return address;
 	}
 
+
+
 	public void setAddress(String address) {
 		this.address = address;
 	}
+
+
 
 	public String getContactNumber() {
 		return contactNumber;
 	}
 
+
+
 	public void setContactNumber(String contactNumber) {
 		this.contactNumber = contactNumber;
 	}
+
+
 
 	public String getResume() {
 		return resume;
 	}
 
+
+
 	public void setResume(String resume) {
 		this.resume = resume;
 	}
+
+
 
 	public String getUsername() {
 		return username;
 	}
 
+
+
 	public void setUsername(String username) {
 		this.username = username;
 	}
+
+
 
 	public String getPassword() {
 		return password;
 	}
 
+
+
 	public void setPassword(String password) {
 		this.password = password;
 	}
+
+
 
 	public List<Applications> getApplications() {
 		return applications;
 	}
 
+
+
 	public void setApplications(List<Applications> applications) {
 		this.applications = applications;
-	}	
+	}
+
+	
 }

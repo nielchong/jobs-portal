@@ -2,32 +2,35 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
-<title>Post Listings</title>
+<title>Post New Listings</title>
 </head>
 <body>
 
-	<h2>Post Listings</h2>
+	<h2>Post New Listings</h2>
 	<hr>
 
 	<form th:action="@{/post-listings}" method="post" th:object="${listings}">
-		<input type="text" th:field="*{dateOpened}" placeholder="Date Opened" />
+		<p>Please enter the job details below:</p>
+		
+		<input type="text" th:field="*{dateClosed}" placeholder="Date Closed" style="width: 10%;"/>
 		<br>
-		<input type="text" th:field="*{dateClosed}" placeholder="Date Closed" />
+		<input type="text" th:field="*{careerField}" placeholder="Career Field"style="width: 10%;" />
 		<br>
-		<input type="text" th:field="*{careerField}" placeholder="Career Field" />
+		<input type="text" th:field="*{jobTitle}" placeholder="Job Title"style="width: 10%;" />
 		<br>
-		<input type="text" th:field="*{jobTitle}" placeholder="Job Title" />
+		<input type="text" th:field="*{workingHours}" placeholder="Working Hours"style="width: 10%;" />
 		<br>
-		<input type="text" th:field="*{workingHours}" placeholder="Working Hours" />
+		<input type="text" th:field="*{yearsExperience}" placeholder="Years of Experience Required" style="width: 10%;"/>
 		<br>
-		<input type="text" th:field="*{yearsExperience}" placeholder="Years of Experience Required" />
+		<input type="text" th:field="*{salary}" placeholder="Salary"style="width: 10%;" />
 		<br>
-		<input type="text" th:field="*{salary}" placeholder="Salary" />
-		<br>
-		<input type="text" th:field="*{requirements}" placeholder="Requirements" />
+		<p>Upload requirements here: <input type="file" th:field="*{requirements}" placeholder="Requirements"style="width: 10%;" /></p>
 		<br>
 		<input type="submit" value="Post New Listing"/>
 	</form>
+
+<br>
+<a th:href="@{/company-home}">Back to Home</a>
 
 </body>
 </html>

@@ -11,5 +11,6 @@ import org.springframework.stereotype.Repository;
 public interface CompaniesRepo extends JpaRepository<Companies, Long> {
 
 	Optional<Companies> findByUsername(String username);
+
 	
 }

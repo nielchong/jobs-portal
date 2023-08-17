@@ -1,5 +1,6 @@
 package com.fdm.JobsPortal.entities;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.persistence.Column;
@@ -27,7 +28,7 @@ public class Listings {
 	private Companies companyID;
 		
 	@Column(name = "date_opened")
-	private String dateOpened;
+	private LocalDate dateOpened;
 	@Column(name = "date_closed")
 	private String dateClosed;
 	@Column(name = "years_experience")
@@ -47,7 +48,7 @@ public class Listings {
 		super();
 	}	
 	
-	public Listings(Companies companyID, String dateOpened, String dateClosed,
+	public Listings(Companies companyID, LocalDate dateOpened, String dateClosed,
 			String yearsExperience, String careerField, String workingHours, String requirements, String jobTitle,
 			String salary) {
 		super();
@@ -88,11 +89,11 @@ public class Listings {
 		this.companyID = companyID;
 	}
 
-	public String getDateOpened() {
+	public LocalDate getDateOpened() {
 		return dateOpened;
 	}
 
-	public void setDateOpened(String dateOpened) {
+	public void setDateOpened(LocalDate dateOpened) {
 		this.dateOpened = dateOpened;
 	}
 

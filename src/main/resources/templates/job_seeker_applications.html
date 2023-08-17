@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Job Applications</title>
+
+<style>
+    table {
+        width: 50%;
+        border-collapse: collapse;
+        text-align: center;
+    }
+    
+    th, td {
+        padding: 10px;
+        border: 1px solid #ddd;
+    }
+    
+    th {
+        background-color: #f2f2f2;
+    }
+    
+    td {
+        vertical-align: middle;
+    }
+</style>
+
+<body>
+	
+</head>
+<body>
+
+	<h2>Job Applications</h2>
+	<hr>
+
+<table>
+    <thead>
+        <tr>
+            <th>Application Status</th>
+            <th>Date Sent</th>
+            <th>Listing ID</th>
+            <th>Job Title</th>
+            <th>Company Name</th>
+            <th>Delete Application</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="app : ${applications}">
+            <td th:text="${app.applicationStatus}"></td>
+            <td th:text="${app.dateSent}"></td>
+            <td th:text="${app.listingID.listingID}"></td>
+            <td th:text="${app.listingID.jobTitle}"></td>
+            <td th:text="${app.listingID.companyID.name}"></td>
+            <td><button class="delete" th:attr="applicationID=${app.applicationID}">Delete</button></td>
+        </tr>
+    </tbody>
+</table>
+
+<br>
+<a th:href="@{/job-seeker-home}">Back to Home</a>
+
+<script>
+    const deleteButtons = document.querySelectorAll(".delete");
+    deleteButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const applicationID = this.getAttribute("applicationID");
+            fetch(`/delete-application/${applicationID}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({applicationID})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    window.location.href = "/job-seeker-applications";
+                } else {
+                    alert("Application deletion failed.");
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

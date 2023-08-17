@@ -7,11 +7,11 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.fdm.JobsPortal.entities.Companies;
 import com.fdm.JobsPortal.entities.JobSeekers;
 import com.fdm.JobsPortal.security.JobSeekersPrincipal;
 import com.fdm.JobsPortal.services.JobSeekersService;
@@ -62,7 +62,44 @@ public class JobSeekersController {
 		return "job_seeker_login";
 		
 	}
+	
+	@GetMapping("/job-seeker-update")
+	public String goToUpdateJobSeekerPage(Model model,@AuthenticationPrincipal JobSeekersPrincipal principal) {
 		
+		String username = principal.getUsername();
+		
+		JobSeekers jobSeekers = jobSeekersService.getExistingUserInfo(username);
+		
+		model.addAttribute("jobSeekers", jobSeekers);
+		
+		return "job_seeker_update";
+		
+	}
+	
+	@PostMapping("/job-seeker-update")
+	public String updateJobSeeker(@ModelAttribute JobSeekers updatedJobSeekers, @AuthenticationPrincipal JobSeekersPrincipal principal) {
+
+		String username = principal.getUsername();
+		
+		JobSeekers jobSeekers = jobSeekersService.getExistingUserInfo(username);
+		
+		jobSeekersService.updateJobSeekers(jobSeekers,updatedJobSeekers);
+		
+		return "redirect:/job-seeker-profile";
+		
+	}
+		
+	@GetMapping("/job-seeker-list")
+	public String goToJobSeekerListPage(Model model) {
+		
+		List<JobSeekers> jobSeekers = jobSeekersService.getAllJobSeekers();
+		
+		model.addAttribute("jobSeekers",jobSeekers);
+		
+		return "job_seeker_list";
+		
+	}
+	
 	@GetMapping("/job-seeker-home")
 	public String goToHomePage(HttpSession session) {	
 		

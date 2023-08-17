@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Company List</title>
+</head>
+
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+    }
+    
+    th, td {
+        padding: 10px;
+        border: 1px solid #ddd;
+    }
+    
+    th {
+        background-color: #f2f2f2;
+    }
+    
+    td {
+        vertical-align: middle;
+    }
+</style>
+
+<body>
+
+	<h2>Company List</h2>
+	<hr>
+	
+<table>
+    <thead>
+        <tr>
+            <th>Company Name</th>
+            <th>Address</th>
+            <th>Contact Number</th>
+            <th>Profile</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="company : ${companies}">
+            <td th:text="${company.name}"></td>
+            <td th:text="${company.address}"></td>
+            <td th:text="${company.contactNumber}"></td>
+            <td th:text="${company.profile}"></td>        
+        </tr>
+    </tbody>
+</table>
+<br>
+<a th:href="@{/job-seeker-home}">Back to Home</a>
+		
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Received Applications</title>
+
+<style>
+    table {
+        width: 50%;
+        border-collapse: collapse;
+        text-align: center;
+    }
+    
+    th, td {
+        padding: 10px;
+        border: 1px solid #ddd;
+    }
+    
+    th {
+        background-color: #f2f2f2;
+    }
+    
+    td {
+        vertical-align: middle;
+    }
+</style>
+
+<body>
+	
+</head>
+<body>
+
+	<h2>Received Applications</h2>
+	<hr>
+
+<table>
+    <thead>
+        <tr>
+            <th>Applicant Name</th>
+            <th>Date Received</th>
+            <th>Listing ID</th>
+            <th>Job Title</th>
+            <th>Resume</th>
+            <th>Accept Application</th>
+            <th>Reject Application</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="app : ${applications}">
+            <td th:text="${app.jobSeekerID.firstName} + ' ' + ${app.jobSeekerID.lastName}"></td>
+            <td th:text="${app.dateSent}"></td>
+            <td th:text="${app.listingID.listingID}"></td>
+            <td th:text="${app.listingID.jobTitle}"></td>
+            <td th:text="${app.jobSeekerID.resume}"></td>
+            <td><button class="accept" th:attr="applicationID=${app.applicationID}">Accept</button></td>
+            <td><button class="reject" th:attr="applicationID=${app.applicationID}">Reject</button></td>
+        </tr>
+    </tbody>
+</table>
+
+<br>
+<a th:href="@{/company-home}">Back to Home</a>
+
+<script>
+    const acceptButtons = document.querySelectorAll(".accept");
+    acceptButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const applicationID = this.getAttribute("applicationID");
+            fetch(`/accept-application/${applicationID}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({applicationID})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    window.location.href = "/company-applications";
+                } else {
+                    alert("Application not accepted.");
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+        });
+    });
+</script>
+
+<script>
+    const rejectButtons = document.querySelectorAll(".reject");
+    rejectButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const applicationID = this.getAttribute("applicationID");
+            fetch(`/reject-application/${applicationID}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({applicationID})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    window.location.href = "/company-applications";
+                } else {
+                    alert("Application not rejected.");
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

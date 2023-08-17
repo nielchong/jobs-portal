@@ -2,16 +2,26 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Job Seeker Home</title>
+<title>Company Home</title>
 </head>
 <body>
 
+	<h2>Company Home</h2>
+	<hr>
 
-	<a href="company-profile">View Profile</a>
+	<a th:href="@{/company-profile}">View Profile</a>
 	<br>
-	<a href="post-listings">Post Listings</a>
+	<a th:href="@{/company-listings}">View Company Listings</a>
 	<br>
-	<a href="view-listings">View Listings</a>
+	<a th:href="@{/company-applications}">View Received Applications</a>
+	<br>
+	<a th:href="@{/listings}">View All Listings</a>
+	<br>
+	<a th:href="@{/post-listings}">Post New Listings</a>
+	<br>
+	<a th:href="@{/job-seeker-list}">View Job Seekers List</a>
+	<br>
+	<a th:href="@{/logout}">Log Out</a>
 
 </body>
 </html>
