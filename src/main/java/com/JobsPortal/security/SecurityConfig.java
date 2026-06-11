@@ -24,11 +24,11 @@ public class SecurityConfig {
 		return new BCryptPasswordEncoder(12);
 	}
 	
-	@Autowired
+	@Autowired(required = false)
 	@Qualifier("userDetailsService")
 	private UserDetailsService userDetailsService;
 
-	@Autowired
+	@Autowired(required = false)
 	@Qualifier("companyDetailsService")
 	private UserDetailsService companyDetailsService;
 	

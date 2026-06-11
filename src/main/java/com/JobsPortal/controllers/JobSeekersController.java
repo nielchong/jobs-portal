@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 public class JobSeekersController {
 
-	@Autowired
+	@Autowired(required = false)
 	private JobSeekersService jobSeekersService;
 		
 	private boolean onlyLetters(String s) {

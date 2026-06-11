@@ -26,10 +26,10 @@ import com.JobsPortal.services.ListingsService;
 @Controller
 public class ListingsController {
 
-	@Autowired
+	@Autowired(required = false)
 	private ListingsService listingsService;
 	
-	@Autowired
+	@Autowired(required = false)
 	private CompaniesService companiesService;
 	
 	private boolean onlyLetters(String s) {

@@ -28,16 +28,16 @@ import com.JobsPortal.services.ListingsService;
 @Controller
 public class ApplicationsController {
 
-	@Autowired
+	@Autowired(required = false)
 	private ApplicationsService applicationsService;
 	
-	@Autowired
+	@Autowired(required = false)
 	private ListingsService listingsService;
 	
-	@Autowired
+	@Autowired(required = false)
 	private JobSeekersService jobSeekersService;
 	
-	@Autowired
+	@Autowired(required = false)
 	private CompaniesService companiesService;
 	
 	@GetMapping("/job-seeker-applications")

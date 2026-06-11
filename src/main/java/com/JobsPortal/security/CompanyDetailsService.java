@@ -16,7 +16,7 @@ import com.JobsPortal.repositories.CompaniesRepo;
 @Qualifier("companyDetailsService")
 public class CompanyDetailsService implements UserDetailsService {
 
-  @Autowired
+  @Autowired(required = false)
   private CompaniesRepo companiesRepo;
 
   @Override

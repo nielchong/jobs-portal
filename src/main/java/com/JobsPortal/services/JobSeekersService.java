@@ -13,9 +13,9 @@ import com.JobsPortal.repositories.JobSeekersRepo;
 @Service
 public class JobSeekersService {
 
-	@Autowired
+	@Autowired(required = false)
 	private JobSeekersRepo jobSeekersRepo;
-	@Autowired
+	@Autowired(required = false)
 	private BCryptPasswordEncoder encoder;
 	
 	public boolean registerJobSeekers(JobSeekers jobSeekers) {

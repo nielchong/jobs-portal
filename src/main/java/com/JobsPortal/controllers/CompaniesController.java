@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 public class CompaniesController {
 
-	@Autowired
+	@Autowired(required = false)
 	private CompaniesService companiesService;
 	
 	private boolean onlyNumbers(String s) {

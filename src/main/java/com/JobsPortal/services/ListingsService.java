@@ -14,10 +14,10 @@ import com.JobsPortal.repositories.ListingsRepo;
 @Service
 public class ListingsService {
 
-	@Autowired
+	@Autowired(required = false)
 	private ListingsRepo listingsRepo;
 	
-	@Autowired
+	@Autowired(required = false)
 	private ApplicationsService applicationsService;
 	
 	public void postListings(Listings listings, Companies companies) {

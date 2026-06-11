@@ -12,7 +12,7 @@ import com.JobsPortal.repositories.ApplicationsRepo;
 @Service
 public class ApplicationsService {
 	
-	@Autowired
+	@Autowired(required = false)
 	private ApplicationsRepo applicationsRepo;
 	
 	public List<Applications> getAllApplications() {

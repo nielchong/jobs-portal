@@ -13,9 +13,9 @@ import com.JobsPortal.repositories.CompaniesRepo;
 @Service
 public class CompaniesService {
 
-	@Autowired
+	@Autowired(required = false)
 	private CompaniesRepo companiesRepo;
-	@Autowired
+	@Autowired(required = false)
 	private BCryptPasswordEncoder encoder;
 	
 		public boolean registerCompanies(Companies companies) {
